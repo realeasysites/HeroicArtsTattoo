@@ -13,11 +13,14 @@ function show(id,load=true){
     const ig='https://www.instagram.com/'+a.ig+'/';
     const main=a.book?`<a class="btn" href="${a.book}" target="_blank" rel="noopener">Book ${a.tab}</a><a class="btn alt" href="${ig}" target="_blank" rel="noopener">See more on Instagram</a>`
       :`<a class="btn" href="https://ig.me/m/${a.ig}" target="_blank" rel="noopener">Message ${a.tab} to book</a><a class="btn alt" href="${ig}" target="_blank" rel="noopener">See more on Instagram</a>`;
-    file.innerHTML=`<div class="who"><h3>${a.name}</h3><p>${a.bio}</p><div class="row">${main}</div>${(a.photos||[]).length?`<div class="shots">${a.photos.map(p=>`<img src="img/work/${p[0]}" alt="${p[1]}" loading="lazy">`).join('')}</div>`:''}<small>Latest work, straight from <a href="${ig}" target="_blank" rel="noopener">@${a.ig}</a></small></div><div class="feed"></div>`;
+    file.innerHTML=`<div class="who">${a.face?`<img class="face" src="img/${a.face}" alt="${a.name} at work">`:(a.photos||[]).length===1?`<img class="face solo" src="img/work/${a.photos[0][0]}" alt="${a.photos[0][1]}">`:''}${a.role?`<span class="role">${a.role}</span>`:''}<h3>${a.name}</h3><p>${a.bio}</p><div class="row">${main}</div><small>Latest work, straight from <a href="${ig}" target="_blank" rel="noopener">@${a.ig}</a></small></div><div class="feed"></div>${(a.photos||[]).length>1?`<div class="shots">${a.photos.map(p=>`<button type="button" aria-label="Enlarge: ${p[1]}"><img src="img/work/${p[0]}" alt="${p[1]}" loading="lazy"></button>`).join('')}</div>`:''}`;
   }
   const f=file.querySelector('.feed');
   if(load&&!f.firstChild){const i=document.createElement('iframe');i.src='https://www.instagram.com/'+a.ig+'/embed/';i.title=a.name+' on Instagram';i.setAttribute('scrolling','no');f.append(i)}
 }
+const big=$('#big');
+file.addEventListener('click',e=>{const i=e.target.closest('.shots button')?.querySelector('img');if(i){const b=big.querySelector('img');b.src=i.src;b.alt=i.alt;big.showModal()}});
+big.onclick=()=>big.close();
 const fromHash=()=>{const id=location.hash.slice(1);if(ARTISTS.some(a=>a.id===id)){show(id);$('#artists').scrollIntoView();return true}};
 addEventListener('hashchange',fromHash);
 if(!fromHash()){show(ARTISTS[0].id,false);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){show(current);o.disconnect()}},{rootMargin:'600px'}).observe($('#artists'))}
