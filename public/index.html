@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><!-- remove at launch -->
+<title>Heroic Arts Tattoo | Custom Tattoo Shop in Fairport, NY</title>
+<meta name="description" content="Custom tattoos by five artists in Fairport, NY, near Rochester. See each artist's latest work, book the one you like, or walk in Tuesday through Saturday.">
+<meta property="og:title" content="Heroic Arts Tattoo, Fairport NY">
+<meta property="og:description" content="Five artists, custom tattoos, walk-ins welcome when there's an opening.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://heroicartstattoo.onrender.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TattooParlor","name":"Heroic Arts Tattoo","url":"https://heroicartstattoo.com/","telephone":"+1-585-434-0230","email":"heroicartstattoo@gmail.com","foundingDate":"2023-07-14","address":{"@type":"PostalAddress","streetAddress":"260 Packetts Landing","addressLocality":"Fairport","addressRegion":"NY","postalCode":"14450","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"18:00"}],"sameAs":["https://www.instagram.com/heroicartstattoo/","https://www.facebook.com/profile.php?id=61550785952202"]}</script>
+</head>
+<body>
+<div class="note">Preview built for Heroic Arts Tattoo. The request form is a demo and sends nothing. <a href="dashboard.html">See the owner dashboard</a></div>
+<header><div class="wrap">
+  <a href="#top" aria-label="Heroic Arts Tattoo, top of page"><img src="img/logo.webp" width="1000" height="802" alt="Heroic Arts Tattoo"></a>
+  <nav aria-label="Main"><a href="#artists">Artists</a><a href="#request">Request a tattoo</a><a href="#shop">The shop</a><a href="#visit">Hours and map</a></nav>
+  <a class="btn" href="tel:+15854340230">(585) 434-0230</a>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <div class="page wrap">
+    <figure class="panel splash"><picture><source media="(max-width:900px)" srcset="img/room-m.webp"><img src="img/room.webp" width="1500" height="1125" fetchpriority="high" alt="The Heroic Arts waiting room: a black couch under a wall of framed flash and bright comic murals"></picture></figure>
+    <figure class="panel side"><img src="img/eagle.webp" alt="Color tattoo of an eagle, a thirteen-star flag and a shark-mouth bomb" style="object-position:50% 60%"><figcaption class="cap">Tattoo by Sam Wallyo</figcaption></figure>
+    <figure class="panel side"><img src="img/vulture.webp" alt="Black and grey sleeve of a vulture gripping engine pistons" style="object-position:50% 22%"><figcaption class="cap">Tattoo by Sam Wallyo</figcaption></figure>
+  </div>
+<div class="wrap lead">
+  <img class="logo" src="img/logo.webp" width="1000" height="802" alt="">
+  <div class="say">
+    <h1>Custom tattoos from the loudest room in Fairport</h1>
+    <p>Five artists work here, and no two draw alike. Look through their latest pieces, then book the one whose work you'd wear.</p>
+    <div class="row"><a class="btn" href="#artists">Pick your artist</a><a class="btn alt" href="#request">Not sure who? Ask us</a></div>
+  </div>
+</div>
+</div>
+
+<section class="artists" id="artists"><div class="wrap">
+  <h2>Pick your artist</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Artists"></div>
+  <div class="file" id="file" aria-live="polite"></div>
+</div></section>
+
+<section class="wrap ask" id="request">
+  <div>
+    <h2>Got an idea but no artist?</h2>
+    <p>Tell us what you want and where it's going. We'll match you with the right person in the shop and get back to you.</p>
+    <p>Want something today? Walk-ins are welcome when a chair is open, and there's flash on the wall ready to go. Call first and we'll tell you who's free.</p>
+    <a class="btn alt" href="tel:+15854340230">Call (585) 434-0230</a>
+  </div>
+  <form id="form">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required maxlength="20"></label>
+    <label class="full">What do you want tattooed?<textarea name="idea" required maxlength="800"></textarea></label>
+    <label>Where on your body?<input name="place" maxlength="80"></label>
+    <label>About how big?<select name="size"><option>Not sure yet</option><option>Coin size</option><option>Palm size</option><option>Hand size or bigger</option><option>Half or full sleeve</option></select></label>
+    <label class="full">Artist<select name="artist" id="pick"><option value="">Match me with someone</option></select></label>
+    <label class="full check"><input type="checkbox" required>I'm 18 or older</label>
+    <button class="btn full">Send request</button>
+  </form>
+</section>
+
+<section class="shop" id="shop"><div class="wrap">
+  <h2>Come see the walls</h2>
+  <div class="shopgrid">
+    <div class="panel v"><video id="vid" src="img/shop.mp4" poster="img/shop-poster.jpg" muted loop playsinline preload="none" aria-label="Walk through the tattoo stations and murals"></video><button class="vbtn" id="vbtn" type="button">Play</button></div>
+    <div class="shopcol">
+      <figure class="panel"><img src="img/sign.webp" loading="lazy" alt="Teal Heroic Arts Tattoo sign hanging inside the shop"></figure>
+      <div class="shoptext"><p>We opened on July 14, 2023, and filled the place with murals, framed flash, comics and toys. Grab a coffee, take the couch and flip through designs while you wait.</p><p>Need aftercare or a shirt? Both are on the shelf by the door.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap visit" id="visit">
+  <div>
+    <h2>Find us</h2>
+    <address>260 Packetts Landing<br>Fairport, NY 14450<br><a href="mailto:heroicartstattoo@gmail.com">heroicartstattoo@gmail.com</a></address>
+    <div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=260+Packetts+Landing,+Fairport,+NY+14450" target="_blank" rel="noopener">Get directions</a><a class="btn alt" href="tel:+15854340230">Call the shop</a></div>
+    <table id="hours"><tbody>
+      <tr><td>Sunday</td><td>Closed</td></tr><tr><td>Monday</td><td>Closed</td></tr>
+      <tr><td>Tuesday</td><td>12 to 7 PM</td></tr><tr><td>Wednesday</td><td>12 to 7 PM</td></tr><tr><td>Thursday</td><td>12 to 7 PM</td></tr><tr><td>Friday</td><td>12 to 7 PM</td></tr>
+      <tr><td>Saturday</td><td>12 to 6 PM</td></tr>
+    </tbody></table>
+    <p>Hours can change. Call or message us before you drive over.</p>
+  </div>
+  <div class="map"><iframe loading="lazy" title="Map to 260 Packetts Landing, Fairport" src="https://www.google.com/maps?q=260+Packetts+Landing,+Fairport,+NY+14450&amp;output=embed"></iframe></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Heroic Arts Tattoo</span>
+  <a href="https://www.instagram.com/heroicartstattoo/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.facebook.com/profile.php?id=61550785952202" target="_blank" rel="noopener">Facebook</a>
+  <a href="tel:+15854340230">(585) 434-0230</a>
+  <a class="credit" href="https://getrealeasysites.com/" target="_blank" rel="noopener">Website by Real Easy Sites</a>
+</div></footer>
+<div class="dock"><a href="tel:+15854340230">Call</a><a href="#artists">Pick an artist</a></div>
+<script src="artists.js"></script><script src="site.js"></script>
+</body></html>

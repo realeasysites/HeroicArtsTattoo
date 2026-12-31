@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sample dashboard | Heroic Arts Tattoo</title><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css">
+<style>body{padding-bottom:40px}main{padding-top:34px;padding-bottom:40px}h1{font-size:clamp(32px,5vw,54px);margin-bottom:12px}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.f button{min-height:46px;padding:6px 16px;border:3px solid #000;background:#fff;font:700 17px Barlow,Arial;cursor:pointer}.f button[aria-pressed=true]{background:#000;color:#fff}
+.r{border:4px solid #000;border-left-width:16px;padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:1fr 230px;gap:8px 28px}
+.r h2{font-size:25px}.r p{margin:6px 0}.r label{font-size:16px}.r select{min-height:46px;padding:6px 8px}.r .row{margin-top:10px}.r .btn{min-height:46px;padding:6px 16px;font-size:17px}.side2{display:grid;gap:10px;align-content:start}
+@media(max-width:700px){.r{grid-template-columns:1fr}}</style></head>
+<body><div class="note">Sample dashboard with made-up requests. The live one sits behind a password. <a href="index.html">Back to the site</a></div>
+<header><div class="wrap"><img src="img/logo.webp" width="1000" height="802" alt="Heroic Arts Tattoo"></div></header>
+<main class="wrap"><h1>Tattoo requests</h1><p>Every request lands here. Hand it to an artist, text the client back, and delete the junk.</p><div class="f" id="f"></div><div id="list"></div></main>
+<script src="artists.js"></script><script>
+const S=['New','Contacted','Booked','Not booked'],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let mine=[];try{mine=JSON.parse(sessionStorage.getItem('hat')||'[]')}catch{}
+let L=[...mine,
+{id:'a',name:'Sample client 1',phone:'585-555-0101',idea:'Portrait of my dog, black and grey. I have good photos.',place:'Outer forearm',size:'Hand size or bigger',artist:'joe',status:'New',when:'Today, 11:20 AM'},
+{id:'b',name:'Sample client 2',phone:'585-555-0102',idea:'First tattoo. Small wildflowers, one for each of my kids.',place:'Shoulder',size:'Palm size',artist:'',status:'New',when:'Yesterday, 6:45 PM'},
+{id:'c',name:'Sample client 3',phone:'585-555-0103',idea:'Finish a half sleeve another shop started. Octopus and waves.',place:'Upper arm',size:'Half or full sleeve',artist:'ben',status:'Contacted',when:'Monday, 2:10 PM'},
+{id:'d',name:'Sample client 4',phone:'585-555-0104',idea:'Flash piece from the wall, the red lips.',place:'Ankle',size:'Coin size',artist:'ilijah',status:'Booked',when:'Saturday, 1:30 PM'}];
+let cur='All';
+function draw(){
+ f.innerHTML=['All',...S].map(s=>`<button aria-pressed="${s===cur}" data-s="${s}">${s} (${s==='All'?L.length:L.filter(x=>x.status===s).length})</button>`).join('');
+ const v=L.filter(x=>cur==='All'||x.status===cur);
+ list.innerHTML=v.map(x=>{const a=ARTISTS.find(a=>a.id===x.artist);return `<article class="r" data-id="${x.id}" style="border-left-color:${a?a.color:'#000'}"><div><h2>${esc(x.name)}</h2><p>${esc(x.idea)}</p><p><b>Where:</b> ${esc(x.place)||'Not given'}. <b>Size:</b> ${esc(x.size)}. <b>Sent:</b> ${esc(x.when)}</p><div class="row"><a class="btn" href="sms:${esc(x.phone).replace(/[^\d+]/g,'')}">Text ${esc(x.phone)}</a><button class="btn alt" data-del>Delete</button></div></div><div class="side2"><label>Artist<select data-k="artist"><option value="">Unassigned</option>${ARTISTS.map(a=>`<option value="${a.id}"${a.id===x.artist?' selected':''}>${esc(a.name)}</option>`).join('')}</select></label><label>Status<select data-k="status">${S.map(s=>`<option${s===x.status?' selected':''}>${s}</option>`).join('')}</select></label></div></article>`}).join('')||'<p>Nothing with this status. Pick another filter to see the rest.</p>'}
+f.onclick=e=>{if(e.target.dataset.s){cur=e.target.dataset.s;draw()}};
+list.onchange=e=>{const x=L.find(x=>x.id===e.target.closest('.r').dataset.id);x[e.target.dataset.k]=e.target.value;draw()};
+list.onclick=e=>{const b=e.target;if(!b.hasAttribute('data-del'))return;if(b.dataset.sure){L=L.filter(x=>x.id!==b.closest('.r').dataset.id);draw()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}};
+draw();
+</script></body></html>
